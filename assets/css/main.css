@@ -3862,16 +3862,62 @@ html {
   color: inherit;
 }
 
-/* Contest slide — fix text overflow on mobile only */
-@media screen and (max-width: 736px) {
-  .contest-slide .contest-text h2 {
-    margin: 0 0 0.3em 0 !important;
-    font-size: 1.4em !important;
-    line-height: 1.2 !important;
-  }
+/* Contest slide — graphic fills the slide; the poster already includes the copy */
+#banner>.slider>article.contest-slide {
+  background: #f0f4f8;
+  overflow: hidden;
+}
 
-  .contest-slide .contest-text p {
-    margin: 0 0 0.5em 0 !important;
+#banner>.slider>article.contest-slide img.contest-kit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  transform: none;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  image-rendering: auto;
+  z-index: 1;
+}
+
+/* Poster is wide; shrink it on phones so the bottom line is not cropped */
+@media screen and (max-width: 980px) {
+  #banner>.slider>article.contest-slide img.contest-kit {
+    top: 4%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: 86%;
+    height: auto;
+    max-height: 90%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  #banner>.slider>article.contest-slide img.contest-kit {
+    top: 2%;
+    width: 78%;
+    max-height: 92%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #banner>.slider>article.contest-slide img.contest-kit {
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-height: 92%;
+    transform: translate(-50%, -50%);
   }
 }
 
@@ -6120,10 +6166,10 @@ article {
   width: 22em;
   z-index: 10002;
   background-image: linear-gradient(135deg,
-      #008080 20%,
-      #0504aa 50%,
-      #008080 100%,
-      #0504aa 20%);
+      #9B3D62 20%,
+      #D4782A 50%,
+      #6E7A45 100%,
+      #C4923A 20%);
 }
 
 #menu input,
@@ -6546,10 +6592,10 @@ body.is-menu-visible #menu {
 #banner>.items section.accent2 {
 
   background-image: linear-gradient(135deg,
-      #008080 20%,
-      #0504aa 50%,
-      #008080 100%,
-      #0504aa 20%);
+      #9B3D62 20%,
+      #D4782A 50%,
+      #6E7A45 100%,
+      #C4923A 20%);
 }
 
 #banner>.items section.accent2 input[type=submit],
@@ -6557,9 +6603,7 @@ body.is-menu-visible #menu {
 #banner>.items section.accent2 input[type=button],
 #banner>.items section.accent2 button,
 #banner>.items section.accent2 .button {
-  background-image: linear-gradient(to right, #5FD2C4,
-      #e07a2f,
-      #008080);
+  background-image: linear-gradient(to right, #9B3D62, #D4782A, #6E7A45, #C4923A);
 
   background-size: 500%;
   animation: background-animation 5s linear infinite alternate;
@@ -6930,13 +6974,22 @@ body.is-menu-visible #menu {
 
 .overlay-text {
   position: absolute;
-  top: 5%;
+  bottom: 5%;
   left: 5%;
   transform: none;
   text-align: left;
   z-index: 2;
-  width: 50%;
+  width: 75%;
+  max-width: 75%;
   padding: 20px;
+}
+
+#banner .overlay-text h1 {
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: 0.02em;
+
+
 }
 
 h1 {
@@ -7020,14 +7073,16 @@ body.is-preload #banner>.slider {
 
   #banner .overlay-text {
     width: 50% !important;
-    top: 3% !important;
+    bottom: 3% !important;
     left: 3% !important;
     padding: 8px !important;
   }
 
   #banner .overlay-text h1 {
-    font-size: 2.1em !important;
+    font-size: 1.5em !important;
     margin: 0 0 0.2em 0 !important;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
   }
 
   #banner .overlay-text h2 {
@@ -7456,11 +7511,11 @@ body.is-preload #banner>.slider {
   }
 }
 
-/* Wrap spring overlay text after "INTO" on large screens */
+/* Large screens were locked to 290px, which overrode width on .overlay-text */
 @media screen and (min-width: 1280px) {
   #banner .slider article .overlay-text {
-    max-width: 290px !important;
-    width: 290px !important;
+    width: 75%;
+    max-width: 75%;
   }
 }
 
